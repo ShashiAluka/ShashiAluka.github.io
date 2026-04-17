@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shashi Preetham | Senior Data Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06091a;
+  --bg2: #0b1028;
+  --surface: #0f1535;
+  --surface2: #162048;
+  --navy: #1a2a5e;
+  --gold: #c9973a;
+  --gold-light: #e8b85a;
+  --gold-pale: #f5d98a;
+  --gold-glow: rgba(201,151,58,0.18);
+  --text: #eef1f8;
+  --muted: #7e8fba;
+  --border: rgba(201,151,58,0.12);
+  --border2: rgba(255,255,255,0.06);
+  --blue-accent: #7b9ef0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden;line-height:1.7;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.75s cubic-bezier(.22,1,.36,1),transform 0.75s cubic-bezier(.22,1,.36,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity 0.75s cubic-bezier(.22,1,.36,1),transform 0.75s cubic-bezier(.22,1,.36,1);}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity 0.75s cubic-bezier(.22,1,.36,1),transform 0.75s cubic-bezier(.22,1,.36,1);}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+.delay-1{transition-delay:0.1s!important;}
+.delay-2{transition-delay:0.2s!important;}
+.delay-3{transition-delay:0.3s!important;}
+.delay-4{transition-delay:0.4s!important;}
+.delay-5{transition-delay:0.5s!important;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(6,9,26,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);letter-spacing:0.04em;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;position:relative;padding-bottom:2px;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:8px 22px;border-radius:4px;font-size:0.78rem;font-weight:600;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.25s;}
+.nav-cta:hover{background:var(--gold);color:var(--bg);}
+.nav-mobile-btn{display:none;background:none;border:none;color:var(--gold);font-size:1.4rem;cursor:pointer;}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(6,9,26,0.98);border-bottom:1px solid var(--border);z-index:199;padding:1.5rem 5%;flex-direction:column;gap:1.2rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:var(--muted);text-decoration:none;font-size:0.9rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;padding:0.5rem 0;border-bottom:1px solid var(--border2);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:0 5%;position:relative;overflow:hidden;}
+
+/* SVG circuit background */
+.hero-svg-bg{position:absolute;inset:0;opacity:0.06;pointer-events:none;}
+
+/* Floating data nodes */
+.hero-nodes{position:absolute;inset:0;pointer-events:none;}
+.node{position:absolute;border:1px solid rgba(201,151,58,0.3);border-radius:4px;background:rgba(201,151,58,0.04);font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:rgba(201,151,58,0.5);padding:4px 10px;animation:floatNode linear infinite;}
+@keyframes floatNode{0%{transform:translateY(0) rotate(0deg);opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{transform:translateY(-120px) rotate(3deg);opacity:0;}}
+
+.hero-glow{position:absolute;right:-8%;top:5%;width:750px;height:750px;background:radial-gradient(ellipse,rgba(26,42,94,0.65) 0%,transparent 68%);pointer-events:none;}
+.hero-glow2{position:absolute;left:-5%;bottom:-15%;width:600px;height:600px;background:radial-gradient(ellipse,rgba(201,151,58,0.05) 0%,transparent 65%);pointer-events:none;}
+
+/* Tech illustration — abstract pipeline diagram */
+.hero-illustration{position:absolute;right:3%;top:50%;transform:translateY(-50%);width:420px;height:420px;opacity:0.18;pointer-events:none;}
+
+.hero-inner{position:relative;z-index:2;max-width:700px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:2rem;animation:fadeUp 0.5s ease both;}
+.eyebrow-line{width:32px;height:1px;background:var(--gold);}
+.eyebrow-text{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;}
+.avail-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;animation:pulse-green 2s infinite;display:inline-block;margin-right:6px;}
+@keyframes pulse-green{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,0.4);}50%{box-shadow:0 0 0 6px rgba(74,222,128,0);}}
+
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(3rem,6.5vw,5.5rem);line-height:1.0;font-weight:700;margin-bottom:0.3rem;animation:fadeUp 0.6s 0.1s ease both;}
+.hero-name-italic{font-family:'Playfair Display',serif;font-size:clamp(3rem,6.5vw,5.5rem);line-height:1.0;font-weight:500;font-style:italic;color:var(--gold);animation:fadeUp 0.6s 0.15s ease both;}
+.hero-divider{width:60px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:1.5rem 0;animation:fadeUp 0.6s 0.2s ease both;}
+.hero-role{font-size:1.0rem;color:var(--muted);font-weight:300;margin-bottom:1.8rem;animation:fadeUp 0.6s 0.25s ease both;max-width:560px;line-height:1.8;}
+.hero-role strong{color:var(--text);font-weight:500;}
+
+/* Typewriter metrics bar */
+.hero-metrics{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:2rem;animation:fadeUp 0.6s 0.3s ease both;}
+.hm{padding:12px 20px;border-right:1px solid var(--border);text-align:center;flex:1;}
+.hm:last-child{border-right:none;}
+.hm-num{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);line-height:1;display:block;}
+.hm-lbl{font-size:0.62rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:3px;display:block;}
+
+.hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:2.2rem;animation:fadeUp 0.6s 0.35s ease both;}
+.chip{border:1px solid rgba(201,151,58,0.22);color:var(--muted);padding:4px 12px;border-radius:3px;font-size:0.72rem;font-family:'IBM Plex Mono',monospace;background:rgba(201,151,58,0.04);transition:border-color 0.2s,color 0.2s;}
+.chip:hover{border-color:var(--gold);color:var(--gold-pale);}
+
+.hero-actions{display:flex;gap:14px;animation:fadeUp 0.6s 0.4s ease both;}
+.btn-gold{background:var(--gold);color:var(--bg);padding:13px 30px;border-radius:4px;font-weight:600;text-decoration:none;font-size:0.88rem;letter-spacing:0.04em;transition:background 0.2s,transform 0.2s;display:inline-block;}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-outline{border:1px solid rgba(255,255,255,0.15);color:var(--text);padding:13px 30px;border-radius:4px;font-weight:400;text-decoration:none;font-size:0.88rem;transition:border-color 0.2s,background 0.2s;display:inline-block;}
+.btn-outline:hover{border-color:var(--gold);background:rgba(201,151,58,0.06);}
+
+/* scroll indicator */
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;animation:fadeUp 1s 1s ease both;}
+.scroll-hint span{font-size:0.65rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;}
+.scroll-arrow{width:20px;height:32px;border:1px solid rgba(201,151,58,0.3);border-radius:10px;display:flex;justify-content:center;padding-top:6px;}
+.scroll-arrow::after{content:'';width:3px;height:6px;background:var(--gold);border-radius:2px;animation:scrollBounce 1.5s infinite;}
+@keyframes scrollBounce{0%,100%{transform:translateY(0);opacity:1;}50%{transform:translateY(8px);opacity:0.4;}}
+
+/* SECTIONS */
+section{padding:6rem 5%;}
+.sec-label{display:flex;align-items:center;gap:12px;margin-bottom:0.5rem;}
+.sec-label span{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;}
+.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,151,58,0.3),transparent);max-width:100px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.7rem);margin-bottom:0.6rem;font-weight:700;}
+.sec-sub{color:var(--muted);font-size:0.92rem;max-width:540px;margin-bottom:3rem;line-height:1.8;}
+.alt-bg{background:var(--bg2);}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(201,151,58,0.18),transparent);margin:0 5%;}
+
+/* ABOUT */
+.about-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:start;}
+.about-text p{color:var(--muted);font-size:0.93rem;margin-bottom:1rem;line-height:1.9;}
+.about-text p strong{color:var(--text);}
+.about-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.5rem;}
+.alink{display:flex;align-items:center;gap:7px;color:var(--gold);text-decoration:none;font-size:0.82rem;padding:7px 16px;border:1px solid rgba(201,151,58,0.25);border-radius:4px;transition:background 0.2s,transform 0.2s;}
+.alink:hover{background:rgba(201,151,58,0.08);transform:translateY(-1px);}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.info-card{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1.2rem;border-top:2px solid var(--gold);transition:border-color 0.2s,transform 0.2s;}
+.info-card:hover{border-color:rgba(201,151,58,0.4);transform:translateY(-2px);}
+.ic-label{font-size:0.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;font-family:'IBM Plex Mono',monospace;}
+.ic-val{font-size:0.87rem;font-weight:500;color:var(--text);line-height:1.4;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;}
+.sg{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1.4rem;position:relative;overflow:hidden;transition:border-color 0.25s,transform 0.25s;}
+.sg::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);}
+.sg:hover{border-color:rgba(201,151,58,0.25);transform:translateY(-3px);}
+.sg-title{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:1rem;}
+.pills{display:flex;flex-wrap:wrap;gap:7px;}
+.pill{background:rgba(255,255,255,0.04);border:1px solid var(--border2);color:var(--muted);padding:4px 12px;border-radius:3px;font-size:0.73rem;font-family:'IBM Plex Mono',monospace;transition:border-color 0.2s,color 0.2s,background 0.2s;}
+.pill:hover{border-color:rgba(201,151,58,0.35);color:var(--gold-pale);background:rgba(201,151,58,0.06);}
+
+/* EXPERIENCE */
+.timeline{border-left:1px solid rgba(201,151,58,0.25);padding-left:2.5rem;margin-left:0.5rem;}
+.titem{position:relative;margin-bottom:3.5rem;}
+.titem::before{content:'';position:absolute;left:-2.88rem;top:8px;width:10px;height:10px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 4px rgba(201,151,58,0.12),0 0 12px rgba(201,151,58,0.3);}
+.t-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:3px;}
+.t-role{font-family:'Playfair Display',serif;font-size:1.22rem;font-weight:700;}
+.t-period{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--gold);background:rgba(201,151,58,0.08);border:1px solid rgba(201,151,58,0.2);padding:4px 13px;border-radius:100px;white-space:nowrap;}
+.t-company{font-size:0.85rem;color:var(--muted);margin-bottom:1rem;}
+.t-company strong{color:var(--blue-accent);}
+.t-bullets{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.t-bullets li{font-size:0.875rem;color:var(--muted);padding-left:1.3rem;position:relative;line-height:1.8;}
+.t-bullets li::before{content:'◆';position:absolute;left:0;color:var(--gold);font-size:0.42rem;top:0.56em;}
+.t-bullets li strong{color:var(--text);}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;}
+.pcard{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:1.8rem;position:relative;overflow:hidden;transition:border-color 0.3s,transform 0.3s;}
+.pcard:hover{border-color:rgba(201,151,58,0.35);transform:translateY(-5px);}
+.pcard-accent{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--navy));opacity:0;transition:opacity 0.3s;}
+.pcard:hover .pcard-accent{opacity:1;}
+.pn{font-family:'IBM Plex Mono',monospace;font-size:0.67rem;color:var(--gold);margin-bottom:0.7rem;}
+.ptitle{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:0.5rem;}
+.pdesc{font-size:0.85rem;color:var(--muted);line-height:1.78;margin-bottom:1rem;}
+.ptechs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.2rem;}
+.ptag{background:rgba(123,158,240,0.08);border:1px solid rgba(123,158,240,0.18);color:#93b4f5;padding:3px 10px;border-radius:3px;font-size:0.7rem;font-family:'IBM Plex Mono',monospace;}
+.plink{color:var(--gold);text-decoration:none;font-size:0.8rem;font-weight:600;letter-spacing:0.05em;transition:color 0.2s;}
+.plink:hover{color:var(--gold-light);}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.4rem;}
+.bcard{background:var(--surface);border:1px solid var(--border2);border-radius:12px;overflow:hidden;transition:border-color 0.3s,transform 0.3s;cursor:pointer;}
+.bcard:hover{border-color:rgba(201,151,58,0.3);transform:translateY(-4px);}
+.bcard-top{height:100px;display:flex;align-items:center;justify-content:center;font-size:2rem;position:relative;overflow:hidden;}
+.bcard-top svg{position:absolute;inset:0;width:100%;height:100%;opacity:0.5;}
+.bcard-emoji{position:relative;z-index:1;font-size:2rem;}
+.bcard-body{padding:1.3rem;}
+.bmeta{display:flex;gap:10px;align-items:center;margin-bottom:0.5rem;}
+.btag{background:rgba(201,151,58,0.08);color:var(--gold);padding:3px 10px;border-radius:3px;font-size:0.67rem;font-family:'IBM Plex Mono',monospace;border:1px solid rgba(201,151,58,0.2);}
+.bdate{font-size:0.68rem;color:var(--muted);}
+.btitle{font-family:'Playfair Display',serif;font-size:1.0rem;margin-bottom:0.4rem;line-height:1.38;}
+.bexc{font-size:0.8rem;color:var(--muted);line-height:1.65;}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;}
+.ci-list{display:flex;flex-direction:column;gap:1.2rem;}
+.ci{display:flex;align-items:center;gap:14px;transition:transform 0.2s;}
+.ci:hover{transform:translateX(4px);}
+.ci-icon{width:42px;height:42px;background:var(--surface);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.ci-lbl{font-size:0.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:2px;font-family:'IBM Plex Mono',monospace;}
+.ci a,.ci p{font-size:0.85rem;color:var(--text);text-decoration:none;}
+.ci a:hover{color:var(--gold);}
+.cform{display:flex;flex-direction:column;gap:14px;}
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.cg{display:flex;flex-direction:column;gap:6px;}
+.cg label{font-size:0.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;font-family:'IBM Plex Mono',monospace;}
+.cg input,.cg textarea{background:var(--surface);border:1px solid var(--border2);border-radius:6px;padding:11px 14px;color:var(--text);font-size:0.86rem;font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
+.cg input:focus,.cg textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,58,0.08);}
+.cg textarea{resize:vertical;min-height:110px;}
+.csub{background:var(--gold);color:var(--bg);padding:13px;border-radius:6px;font-weight:700;font-size:0.88rem;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:background 0.2s,transform 0.2s;letter-spacing:0.04em;}
+.csub:hover{background:var(--gold-light);transform:translateY(-1px);}
+
+/* AI ASSISTANT */
+.ai-fab{position:fixed;bottom:28px;right:28px;z-index:300;}
+.ai-btn{width:56px;height:56px;background:linear-gradient(135deg,var(--gold),#b8822d);border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 4px 22px rgba(201,151,58,0.4);transition:transform 0.2s,box-shadow 0.2s;}
+.ai-btn:hover{transform:scale(1.08);box-shadow:0 6px 30px rgba(201,151,58,0.5);}
+.ai-panel{position:fixed;bottom:96px;right:28px;width:340px;background:var(--surface);border:1px solid rgba(201,151,58,0.25);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,0.6);z-index:300;display:none;flex-direction:column;overflow:hidden;max-height:480px;}
+.ai-panel.open{display:flex;animation:slideUp 0.22s ease;}
+.ai-head{padding:14px 18px;background:linear-gradient(135deg,rgba(201,151,58,0.08),rgba(26,42,94,0.3));border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:10px;}
+.ai-av{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),#7b9ef0);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem;}
+.ai-head-txt strong{display:block;font-size:0.86rem;}
+.ai-head-txt span{font-size:0.68rem;color:var(--gold);}
+.ai-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:200px;}
+.amsg{max-width:86%;padding:9px 13px;border-radius:12px;font-size:0.8rem;line-height:1.65;}
+.amsg.bot{background:var(--surface2);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px;}
+.amsg.user{background:rgba(201,151,58,0.1);color:var(--text);align-self:flex-end;border-bottom-right-radius:4px;border:1px solid rgba(201,151,58,0.15);}
+.typing-dots{display:flex;gap:4px;align-items:center;padding:9px 13px;}
+.typing-dots span{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:bounce 1.2s infinite;}
+.typing-dots span:nth-child(2){animation-delay:0.2s;}
+.typing-dots span:nth-child(3){animation-delay:0.4s;}
+.ai-row{padding:12px 14px;border-top:1px solid var(--border2);display:flex;gap:8px;}
+.ai-inp{flex:1;background:var(--bg2);border:1px solid var(--border2);border-radius:7px;padding:8px 12px;color:var(--text);font-size:0.8rem;outline:none;font-family:'Plus Jakarta Sans',sans-serif;}
+.ai-inp:focus{border-color:var(--gold);}
+.ai-send{background:var(--gold);border:none;border-radius:7px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.85rem;transition:opacity 0.2s;color:var(--bg);flex-shrink:0;}
+.ai-send:hover{opacity:0.85;}
+
+/* FOOTER */
+footer{padding:2.2rem 5%;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+footer p{font-size:0.78rem;color:var(--muted);}
+.flinks{display:flex;gap:1.5rem;}
+.flinks a{font-size:0.78rem;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.flinks a:hover{color:var(--gold);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about-wrap,.contact-wrap{grid-template-columns:1fr;gap:2.5rem;}
+  .hero-illustration{display:none;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .nav-mobile-btn{display:block;}
+  .crow{grid-template-columns:1fr;}
+  .ai-panel{width:calc(100vw - 40px);right:20px;}
+  .hero-metrics{flex-wrap:wrap;}
+  .hm{min-width:50%;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SP.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+  <button class="nav-mobile-btn" onclick="toggleMobileMenu()">☰</button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMobileMenu()">About</a>
+  <a href="#skills" onclick="toggleMobileMenu()">Skills</a>
+  <a href="#experience" onclick="toggleMobileMenu()">Experience</a>
+  <a href="#projects" onclick="toggleMobileMenu()">Projects</a>
+  <a href="#blog" onclick="toggleMobileMenu()">Blog</a>
+  <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Circuit board SVG background -->
+  <svg class="hero-svg-bg" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#c9973a" stroke-width="0.8" fill="none">
+      <line x1="0" y1="200" x2="300" y2="200"/><line x1="300" y1="200" x2="300" y2="100"/><line x1="300" y1="100" x2="600" y2="100"/>
+      <line x1="600" y1="100" x2="600" y2="300"/><line x1="600" y1="300" x2="900" y2="300"/><line x1="900" y1="300" x2="900" y2="150"/>
+      <line x1="900" y1="150" x2="1200" y2="150"/><line x1="150" y1="400" x2="450" y2="400"/><line x1="450" y1="400" x2="450" y2="500"/>
+      <line x1="450" y1="500" x2="750" y2="500"/><line x1="750" y1="500" x2="750" y2="600"/><line x1="750" y1="600" x2="1050" y2="600"/>
+      <line x1="0" y1="600" x2="200" y2="600"/><line x1="200" y1="600" x2="200" y2="700"/><line x1="200" y1="700" x2="500" y2="700"/>
+      <line x1="1000" y1="0" x2="1000" y2="300"/><line x1="1100" y1="200" x2="1100" y2="800"/>
+      <circle cx="300" cy="200" r="4" fill="#c9973a"/><circle cx="600" cy="100" r="4" fill="#c9973a"/>
+      <circle cx="900" cy="300" r="4" fill="#c9973a"/><circle cx="450" cy="400" r="4" fill="#c9973a"/>
+      <circle cx="750" cy="500" r="4" fill="#c9973a"/><circle cx="200" cy="600" r="4" fill="#c9973a"/>
+      <rect x="580" y="82" width="40" height="16" rx="3" fill="rgba(201,151,58,0.2)"/>
+      <rect x="880" y="282" width="40" height="16" rx="3" fill="rgba(201,151,58,0.2)"/>
+      <rect x="430" y="382" width="40" height="16" rx="3" fill="rgba(201,151,58,0.2)"/>
+    </g>
+  </svg>
+
+  <!-- Floating data nodes -->
+  <div class="hero-nodes" id="heroNodes"></div>
+
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <!-- Abstract pipeline illustration (right side) -->
+  <svg class="hero-illustration" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#c9973a" stroke-width="1.5">
+      <!-- Data sources -->
+      <rect x="20" y="60" width="70" height="40" rx="6" fill="rgba(201,151,58,0.08)"/>
+      <text x="55" y="84" font-family="monospace" font-size="9" fill="#c9973a" text-anchor="middle">S3 / Kafka</text>
+      <rect x="20" y="130" width="70" height="40" rx="6" fill="rgba(201,151,58,0.08)"/>
+      <text x="55" y="154" font-family="monospace" font-size="9" fill="#c9973a" text-anchor="middle">APIs / DBs</text>
+      <rect x="20" y="200" width="70" height="40" rx="6" fill="rgba(201,151,58,0.08)"/>
+      <text x="55" y="224" font-family="monospace" font-size="9" fill="#c9973a" text-anchor="middle">CDC / Batch</text>
+      <!-- Arrows in -->
+      <line x1="90" y1="80" x2="140" y2="140"/><line x1="90" y1="150" x2="140" y2="150"/><line x1="90" y1="220" x2="140" y2="160"/>
+      <!-- Spark / Airflow -->
+      <rect x="140" y="110" width="80" height="60" rx="8" fill="rgba(26,42,94,0.6)" stroke="#7b9ef0" stroke-width="1.5"/>
+      <text x="180" y="136" font-family="monospace" font-size="8" fill="#93b4f5" text-anchor="middle">PySpark</text>
+      <text x="180" y="150" font-family="monospace" font-size="8" fill="#93b4f5" text-anchor="middle">Airflow</text>
+      <text x="180" y="164" font-family="monospace" font-size="8" fill="#93b4f5" text-anchor="middle">DBT</text>
+      <!-- Arrow -->
+      <line x1="220" y1="140" x2="265" y2="140"/>
+      <polygon points="262,136 270,140 262,144" fill="#c9973a"/>
+      <!-- Lakehouse -->
+      <rect x="265" y="100" width="80" height="80" rx="8" fill="rgba(201,151,58,0.06)" stroke="#c9973a"/>
+      <text x="305" y="134" font-family="monospace" font-size="8" fill="#c9973a" text-anchor="middle">Lakehouse</text>
+      <text x="305" y="148" font-family="monospace" font-size="8" fill="#c9973a" text-anchor="middle">Snowflake</text>
+      <text x="305" y="162" font-family="monospace" font-size="8" fill="#c9973a" text-anchor="middle">Iceberg</text>
+      <!-- Output -->
+      <line x1="305" y1="180" x2="305" y2="230"/>
+      <polygon points="301,227 305,235 309,227" fill="#c9973a"/>
+      <rect x="255" y="235" width="100" height="36" rx="6" fill="rgba(201,151,58,0.08)"/>
+      <text x="305" y="257" font-family="monospace" font-size="9" fill="#c9973a" text-anchor="middle">BI / ML / APIs</text>
+      <!-- AWS label -->
+      <rect x="130" y="295" width="60" height="22" rx="4" fill="rgba(26,42,94,0.6)" stroke="#7b9ef0" stroke-width="1"/>
+      <text x="160" y="310" font-family="monospace" font-size="8" fill="#93b4f5" text-anchor="middle">AWS Cloud</text>
+      <!-- Terraform -->
+      <rect x="210" y="295" width="70" height="22" rx="4" fill="rgba(26,42,94,0.6)" stroke="#7b9ef0" stroke-width="1"/>
+      <text x="245" y="310" font-family="monospace" font-size="8" fill="#93b4f5" text-anchor="middle">Terraform IaC</text>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="avail-dot"></span>
+      <span class="eyebrow-text">Open to New Opportunities</span>
+    </div>
+    <h1 class="hero-name">Shashi</h1>
+    <div class="hero-name-italic">Preetham.</div>
+    <div class="hero-divider"></div>
+    <p class="hero-role"><strong>Data Engineer III · JPMorgan Chase</strong> — designing enterprise-scale pipelines that process <strong>500GB+ daily</strong>, orchestrate <strong>100+ workflows</strong>, and deliver <strong>99.5% reliability</strong>.</p>
+    <div class="hero-metrics">
+      <div class="hm"><span class="hm-num">4+</span><span class="hm-lbl">Years Exp.</span></div>
+      <div class="hm"><span class="hm-num">500GB+</span><span class="hm-lbl">Daily Data</span></div>
+      <div class="hm"><span class="hm-num">99.5%</span><span class="hm-lbl">Reliability</span></div>
+      <div class="hm"><span class="hm-num">100+</span><span class="hm-lbl">Pipelines</span></div>
+    </div>
+    <div class="hero-chips">
+      <span class="chip">Apache Spark</span><span class="chip">AWS</span><span class="chip">DBT</span><span class="chip">Airflow</span><span class="chip">Databricks</span><span class="chip">Snowflake</span><span class="chip">Kafka</span><span class="chip">Terraform</span><span class="chip">Python</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-gold">Get In Touch</a>
+      <a href="#experience" class="btn-outline">View Experience ↓</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about" class="alt-bg">
+  <div class="about-wrap">
+    <div class="reveal-left">
+      <div class="sec-label"><span>About Me</span></div>
+      <h2 class="sec-title">The Engineer Behind the Data</h2>
+      <div class="about-text">
+        <p>Hi, I'm <strong>Shashi Preetham Alukapally</strong> — a Data Engineer III at <strong>JPMorgan Chase & Co.</strong> in Plano, TX, specializing in large-scale pipelines, cloud infrastructure, and real-time data architecture.</p>
+        <p>Holding a <strong>Master's in Computer Science</strong> from the University of Bridgeport, I bridge academic foundation with hands-on enterprise experience — from building data platforms at <strong>Dell Technologies in Hyderabad</strong> to leading critical data systems at one of the world's largest financial institutions.</p>
+        <p>I build systems that are <strong>fast, observable, and resilient</strong> — pipelines that ops teams can trust, engineers enjoy maintaining, and business stakeholders can rely on every morning.</p>
+      </div>
+      <div class="about-links">
+        <a href="mailto:shashipreethamaluka@gmail.com" class="alink">✉ Email</a>
+        <a href="https://linkedin.com/in/spa2999" target="_blank" class="alink">in LinkedIn</a>
+        <a href="https://github.com/ShashiAluka" target="_blank" class="alink">⌥ GitHub</a>
+      </div>
+    </div>
+    <div class="info-grid reveal-right">
+      <div class="info-card"><div class="ic-label">Current Role</div><div class="ic-val">Data Engineer III @ JPMorgan Chase</div></div>
+      <div class="info-card"><div class="ic-label">Location</div><div class="ic-val">Denton, TX 76201</div></div>
+      <div class="info-card"><div class="ic-label">Education</div><div class="ic-val">M.S. Computer Science, Univ. of Bridgeport</div></div>
+      <div class="info-card"><div class="ic-label">Specialization</div><div class="ic-val">Data Lakehouse & Real-time Streaming</div></div>
+      <div class="info-card"><div class="ic-label">Previous</div><div class="ic-val">Dell Technologies, Hyderabad</div></div>
+      <div class="info-card"><div class="ic-label">Status</div><div class="ic-val" style="color:#4ade80;">● Actively Looking</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="sec-label"><span>Skills</span></div>
+    <h2 class="sec-title">Technical Arsenal</h2>
+    <p class="sec-sub">Full-stack data engineering — from raw ingestion to production ML pipelines at enterprise scale.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="sg reveal delay-1"><div class="sg-title">Languages & Frameworks</div><div class="pills"><span class="pill">Python</span><span class="pill">Java</span><span class="pill">SQL</span><span class="pill">PySpark</span><span class="pill">Spring Boot</span><span class="pill">REST APIs</span></div></div>
+    <div class="sg reveal delay-2"><div class="sg-title">Data Engineering</div><div class="pills"><span class="pill">ETL/ELT</span><span class="pill">Apache Spark</span><span class="pill">Kafka</span><span class="pill">DBT</span><span class="pill">Airflow</span><span class="pill">Databricks</span><span class="pill">Real-time Streaming</span></div></div>
+    <div class="sg reveal delay-3"><div class="sg-title">Cloud & Infrastructure</div><div class="pills"><span class="pill">AWS Glue</span><span class="pill">EMR</span><span class="pill">Athena</span><span class="pill">Lambda</span><span class="pill">S3</span><span class="pill">Redshift</span><span class="pill">EC2</span><span class="pill">CloudWatch</span><span class="pill">Terraform</span><span class="pill">Docker</span><span class="pill">Kubernetes</span></div></div>
+    <div class="sg reveal delay-4"><div class="sg-title">Databases</div><div class="pills"><span class="pill">Snowflake</span><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">Hive</span><span class="pill">Presto</span><span class="pill">Pinecone</span><span class="pill">Milvus</span></div></div>
+    <div class="sg reveal delay-5"><div class="sg-title">Open Table Formats</div><div class="pills"><span class="pill">Apache Iceberg</span><span class="pill">Apache Hudi</span><span class="pill">Delta Lake</span></div></div>
+    <div class="sg reveal delay-1"><div class="sg-title">AI / ML</div><div class="pills"><span class="pill">Scikit-learn</span><span class="pill">Anomaly Detection</span><span class="pill">Predictive Modeling</span><span class="pill">ML Pipelines</span><span class="pill">Generative AI</span></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="alt-bg">
+  <div class="reveal">
+    <div class="sec-label"><span>Experience</span></div>
+    <h2 class="sec-title">Work History</h2>
+    <p class="sec-sub">From junior engineer to leading enterprise pipelines at one of the world's largest financial institutions.</p>
+  </div>
+  <div class="timeline">
+
+    <!-- JPMorgan -->
+    <div class="titem reveal">
+      <div class="t-top">
+        <div class="t-role">Data Engineer III</div>
+        <span class="t-period">Apr 2024 – Present</span>
+      </div>
+      <div class="t-company"><strong>JPMorgan Chase & Co.</strong> · Plano, TX</div>
+      <ul class="t-bullets">
+        <li>Engineered <strong>15+ modular Python pipeline libraries</strong> with reusable class architectures and pytest suites, reducing pipeline development time by <strong>40%</strong> across the Consumer & Community Banking team.</li>
+        <li>Built and optimized <strong>PySpark distributed jobs on AWS EMR & Glue</strong> handling 500GB+ daily financial datasets — achieving <strong>60% faster execution</strong> via broadcast joins, dynamic partitioning, and caching.</li>
+        <li>Authored <strong>30+ DBT models, macros, and Jinja templates</strong> with custom schema tests, enforcing data quality contracts and reducing data incidents by <strong>35%</strong>.</li>
+        <li>Orchestrated <strong>100+ daily workflows</strong> via Apache Airflow on Amazon MWAA with dynamic DAG generation and SLA monitoring — achieving <strong>99.5% pipeline reliability</strong>.</li>
+        <li>Provisioned cloud infrastructure with <strong>Terraform</strong> — automating S3, IAM, Glue, and network resources across dev, staging, and prod — cutting manual provisioning effort by <strong>70%</strong>.</li>
+      </ul>
+    </div>
+
+    <!-- Dell Data Engineer -->
+    <div class="titem reveal">
+      <div class="t-top">
+        <div class="t-role">Data Engineer</div>
+        <span class="t-period">Oct 2021 – Jul 2022</span>
+      </div>
+      <div class="t-company"><strong>Dell Technologies</strong> · Hyderabad, India</div>
+      <ul class="t-bullets">
+        <li>Designed and delivered scalable ETL pipelines using <strong>Python and PySpark</strong>, integrating 6+ enterprise source systems into a centralized analytics layer — enabling near real-time reporting across <strong>3 product lines</strong>.</li>
+        <li>Optimized <strong>20+ Apache Spark and AWS Glue jobs</strong> processing 100GB+ daily, achieving ~30% performance improvement through strategic partitioning, execution plan tuning, and caching — reducing the daily processing window by <strong>2+ hours</strong>.</li>
+        <li>Built and managed <strong>Apache Airflow DAGs</strong> for end-to-end workflow orchestration across 15+ pipelines, with SLA monitoring, automated retries, and failure alerting — achieving <strong>99%+ pipeline uptime</strong>.</li>
+        <li>Integrated <strong>2 production ML models</strong> into live PySpark data pipelines for Dell's operations team, replacing a 6-hour manual analyst reporting process with automated daily predictions and dashboards.</li>
+        <li>Refactored and optimized <strong>40+ SQL transformation queries</strong>, reducing average execution time by ~35% and improving data retrieval efficiency for downstream BI tools.</li>
+        <li>Implemented <strong>schema validation, data quality checks, and automated monitoring</strong> across ingestion pipelines — reducing downstream data issues by <strong>~25% within one quarter</strong>.</li>
+        <li>Built cloud-native solutions on <strong>AWS (S3, Glue)</strong> for structured and semi-structured data at scale, contributing to a <strong>~20% reduction in overall data processing costs</strong>.</li>
+        <li>Standardized ETL framework components and built <strong>reusable processing modules adopted by 4 engineers</strong> — reducing onboarding time for new pipeline development by <strong>~40%</strong>.</li>
+      </ul>
+    </div>
+
+    <!-- Dell Junior -->
+    <div class="titem reveal">
+      <div class="t-top">
+        <div class="t-role">Junior Data Engineer</div>
+        <span class="t-period">Aug 2020 – Oct 2021</span>
+      </div>
+      <div class="t-company"><strong>Dell Technologies</strong> · Hyderabad, India</div>
+      <ul class="t-bullets">
+        <li>Developed <strong>Python-based ETL pipelines</strong> to extract, transform, and load structured data from 5+ source systems — supporting daily reporting for <strong>3 internal business units</strong>.</li>
+        <li>Wrote and optimized <strong>30+ SQL queries</strong> for data validation, reporting, and pipeline troubleshooting — improving data QA turnaround by <strong>~20%</strong> during testing cycles.</li>
+        <li>Supported data ingestion workflows across dev and UAT phases, reducing delivery failures through structured <strong>error-handling and pre-load validation logic</strong>.</li>
+        <li>Built <strong>RESTful APIs using Java and Spring Boot</strong> to integrate backend microservices with data platforms — delivering 2 production integrations that eliminated manual data handoffs between systems.</li>
+        <li>Implemented <strong>authentication modules using Spring Security</strong> for 2 internal services, improving access control compliance across data-facing applications.</li>
+        <li>Introduced <strong>structured logging and monitoring</strong> across 10+ pipeline jobs — reducing average failure detection time from same-day to <strong>under 2 hours</strong>.</li>
+        <li>Contributed to <strong>3 production pipeline releases per sprint with zero post-deployment incidents</strong> — through systematic peer review, schema validation, and pre-merge integration testing.</li>
+        <li>Translated business requirements into technical pipeline specifications across <strong>5+ projects</strong>, developing fluency in bridging data engineering with business outcomes.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="sec-label"><span>Projects</span></div>
+    <h2 class="sec-title">Featured Work</h2>
+    <p class="sec-sub">End-to-end data systems built with real-world scale and production standards.</p>
+  </div>
+  <div class="proj-grid">
+    <div class="pcard reveal delay-1">
+      <div class="pcard-accent"></div>
+      <div class="pn">01 — 2026</div>
+      <div class="ptitle">AWS Data Lakehouse Pipeline</div>
+      <div class="pdesc">End-to-end financial data pipeline ingesting 15,000+ records from SEC EDGAR using PySpark, orchestrated with Apache Airflow, validated with DBT, and fully deployed to AWS via Terraform IaC.</div>
+      <div class="ptechs"><span class="ptag">PySpark</span><span class="ptag">Airflow</span><span class="ptag">DBT</span><span class="ptag">AWS</span><span class="ptag">Terraform</span><span class="ptag">SEC EDGAR</span></div>
+      <a href="https://github.com/ShashiAluka/aws-data-lakehouse-pipeline" target="_blank" class="plink">View on GitHub →</a>
+    </div>
+    <div class="pcard reveal delay-2">
+      <div class="pcard-accent"></div>
+      <div class="pn">02 — In Progress</div>
+      <div class="ptitle">Real-time Kafka Streaming Pipeline</div>
+      <div class="pdesc">Low-latency streaming architecture using Apache Kafka and Spark Structured Streaming for real-time ingestion, transformation, and delivery to a Delta Lake-powered Data Lakehouse.</div>
+      <div class="ptechs"><span class="ptag">Kafka</span><span class="ptag">Spark Streaming</span><span class="ptag">Databricks</span><span class="ptag">Delta Lake</span></div>
+      <span class="plink" style="color:var(--muted);cursor:default;">Coming Soon</span>
+    </div>
+    <div class="pcard reveal delay-3">
+      <div class="pcard-accent"></div>
+      <div class="pn">03 — In Progress</div>
+      <div class="ptitle">ML Anomaly Detection Pipeline</div>
+      <div class="pdesc">Production ML pipeline for financial anomaly detection with automated retraining workflows, Airflow orchestration, and Snowflake as the serving layer for downstream teams.</div>
+      <div class="ptechs"><span class="ptag">Scikit-learn</span><span class="ptag">PySpark</span><span class="ptag">Airflow</span><span class="ptag">Snowflake</span></div>
+      <span class="plink" style="color:var(--muted);cursor:default;">Coming Soon</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BLOG -->
+<section id="blog" class="alt-bg">
+  <div class="reveal">
+    <div class="sec-label"><span>Blog</span></div>
+    <h2 class="sec-title">Technical Writing</h2>
+    <p class="sec-sub">Sharing lessons from building enterprise data systems — so recruiters and engineers can see how I think and what I've learned.</p>
+  </div>
+  <div class="blog-grid">
+    <div class="bcard reveal delay-1">
+      <div class="bcard-top" style="background:linear-gradient(135deg,#0f1535,#1a2a5e);">
+        <svg viewBox="0 0 300 100"><circle cx="50" cy="50" r="20" stroke="#c9973a" stroke-width="1" fill="none"/><line x1="70" y1="50" x2="130" y2="50" stroke="#c9973a" stroke-width="1"/><rect x="130" y="35" width="40" height="30" rx="4" stroke="#c9973a" stroke-width="1" fill="rgba(201,151,58,0.08)"/><line x1="170" y1="50" x2="230" y2="50" stroke="#c9973a" stroke-width="1"/><circle cx="250" cy="50" r="20" stroke="#7b9ef0" stroke-width="1" fill="none"/></svg>
+        <div class="bcard-emoji">⚡</div>
+      </div>
+      <div class="bcard-body">
+        <div class="bmeta"><span class="btag">Apache Spark</span><span class="bdate">Draft</span></div>
+        <div class="btitle">Optimizing PySpark on AWS EMR: Lessons from 500GB Daily Datasets</div>
+        <div class="bexc">Broadcast joins, dynamic partitioning, caching strategies — what actually moved the needle at JPMorgan scale.</div>
+      </div>
+    </div>
+    <div class="bcard reveal delay-2">
+      <div class="bcard-top" style="background:linear-gradient(135deg,#0f1535,#0b2a1a);">
+        <svg viewBox="0 0 300 100"><rect x="20" y="30" width="50" height="40" rx="4" stroke="#c9973a" stroke-width="1" fill="none"/><rect x="125" y="30" width="50" height="40" rx="4" stroke="#c9973a" stroke-width="1" fill="none"/><rect x="230" y="30" width="50" height="40" rx="4" stroke="#4ade80" stroke-width="1" fill="rgba(74,222,128,0.06)"/><line x1="70" y1="50" x2="125" y2="50" stroke="#c9973a" stroke-width="1"/><line x1="175" y1="50" x2="230" y2="50" stroke="#c9973a" stroke-width="1"/><text x="150" y="54" font-size="8" fill="#c9973a" text-anchor="middle" font-family="monospace">DBT</text></svg>
+        <div class="bcard-emoji">🏗️</div>
+      </div>
+      <div class="bcard-body">
+        <div class="bmeta"><span class="btag">DBT</span><span class="bdate">Draft</span></div>
+        <div class="btitle">Data Quality Contracts with DBT: How We Cut Incidents by 35%</div>
+        <div class="bexc">Custom schema tests, macros, and enforcing data quality contracts across an enterprise lakehouse.</div>
+      </div>
+    </div>
+    <div class="bcard reveal delay-3">
+      <div class="bcard-top" style="background:linear-gradient(135deg,#0f1535,#1a1a3e);">
+        <svg viewBox="0 0 300 100"><ellipse cx="50" cy="50" rx="25" ry="15" stroke="#c9973a" stroke-width="1" fill="none"/><ellipse cx="150" cy="50" rx="25" ry="15" stroke="#7b9ef0" stroke-width="1" fill="none"/><ellipse cx="250" cy="50" rx="25" ry="15" stroke="#4ade80" stroke-width="1" fill="none"/><line x1="75" y1="50" x2="125" y2="50" stroke="#c9973a" stroke-width="1" stroke-dasharray="4,3"/><line x1="175" y1="50" x2="225" y2="50" stroke="#7b9ef0" stroke-width="1" stroke-dasharray="4,3"/></svg>
+        <div class="bcard-emoji">🌊</div>
+      </div>
+      <div class="bcard-body">
+        <div class="bmeta"><span class="btag">Airflow</span><span class="bdate">Draft</span></div>
+        <div class="btitle">Scaling to 100+ DAGs: Dynamic DAG Generation in Apache Airflow</div>
+        <div class="bexc">How we achieved 99.5% reliability using dynamic DAG generation, SLA monitoring, and Amazon MWAA.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="sec-label"><span>Contact</span></div>
+    <h2 class="sec-title">Let's Talk</h2>
+    <p class="sec-sub">Open to Senior Data Engineer, Staff Engineer, and Data Architect opportunities. Based in Denton, TX — open to remote or hybrid roles.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="ci-list reveal-left">
+      <div class="ci"><div class="ci-icon">✉️</div><div><span class="ci-lbl">Email</span><a href="mailto:shashipreethamaluka@gmail.com">shashipreethamaluka@gmail.com</a></div></div>
+      <div class="ci"><div class="ci-icon">📞</div><div><span class="ci-lbl">Phone</span><p>+1 (475) 351-9711</p></div></div>
+      <div class="ci"><div class="ci-icon">📍</div><div><span class="ci-lbl">Location</span><p>Denton, TX 76201</p></div></div>
+      <div class="ci"><div class="ci-icon">💼</div><div><span class="ci-lbl">LinkedIn</span><a href="https://linkedin.com/in/spa2999" target="_blank">linkedin.com/in/spa2999</a></div></div>
+      <div class="ci"><div class="ci-icon">⌨️</div><div><span class="ci-lbl">GitHub</span><a href="https://github.com/ShashiAluka" target="_blank">github.com/ShashiAluka</a></div></div>
+    </div>
+    <div class="cform reveal-right">
+      <div class="crow">
+        <div class="cg"><label>Your Name</label><input type="text" placeholder="Jane Smith"></div>
+        <div class="cg"><label>Company</label><input type="text" placeholder="Acme Corp"></div>
+      </div>
+      <div class="cg"><label>Email</label><input type="email" placeholder="recruiter@company.com"></div>
+      <div class="cg"><label>Message</label><textarea placeholder="Hi Shashi, I'd love to discuss a Data Engineer opportunity at..."></textarea></div>
+      <button class="csub" onclick="handleFormSubmit()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Shashi Preetham Alukapally &nbsp;·&nbsp; Data Engineer &nbsp;·&nbsp; Built for impact, not just impressions.</p>
+  <div class="flinks">
+    <a href="https://linkedin.com/in/spa2999" target="_blank">LinkedIn</a>
+    <a href="https://github.com/ShashiAluka" target="_blank">GitHub</a>
+    <a href="mailto:shashipreethamaluka@gmail.com">Email</a>
+  </div>
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-fab">
+  <div class="ai-panel" id="aiPanel">
+    <div class="ai-head">
+      <div class="ai-av">🍬</div>
+      <div class="ai-head-txt">
+        <strong>Sugar — Shashi's AI Assistant</strong>
+        <span>Ask me anything about Shashi</span>
+      </div>
+    </div>
+    <div class="ai-msgs" id="aiMsgs">
+      <div class="amsg bot">Hi! I'm Sugar 🍬 — Shashi's personal AI assistant. Ask me about his skills, experience, or how he could help your team!</div>
+    </div>
+    <div class="ai-row">
+      <input class="ai-inp" id="aiInp" type="text" placeholder="e.g. What's his AWS experience?" onkeydown="if(event.key==='Enter')sendAI()">
+      <button class="ai-send" onclick="sendAI()">➤</button>
+    </div>
+  </div>
+  <button class="ai-btn" onclick="toggleAI()" title="Chat with Sugar — Shashi's AI Assistant">🍬</button>
+</div>
+
+<script>
+// MOBILE MENU
+function toggleMobileMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+
+// SCROLL REVEAL
+const revealEls=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+revealEls.forEach(el=>io.observe(el));
+
+// FLOATING DATA NODES
+const nodeTexts=['SELECT * FROM','pipeline.run()','spark.read()','dbt build','airflow dag','s3://bucket/','{"status":"ok"}','GROUP BY date','PARTITION BY','WHERE dt = NOW()','EMR cluster','Glue job ✓','99.5% SLA'];
+function spawnNode(){
+  const c=document.getElementById('heroNodes');
+  if(!c)return;
+  const d=document.createElement('div');
+  d.className='node';
+  d.textContent=nodeTexts[Math.floor(Math.random()*nodeTexts.length)];
+  d.style.left=Math.random()*85+'%';
+  d.style.top=(40+Math.random()*50)+'%';
+  const dur=6+Math.random()*6;
+  d.style.animationDuration=dur+'s';
+  d.style.animationDelay=Math.random()*3+'s';
+  c.appendChild(d);
+  setTimeout(()=>d.remove(),dur*1000+3000);
+}
+for(let i=0;i<5;i++)setTimeout(spawnNode,i*800);
+setInterval(spawnNode,2500);
+
+// CONTACT FORM
+function handleFormSubmit(){
+  const btn=document.querySelector('.csub');
+  btn.textContent='Sending...';btn.disabled=true;
+  setTimeout(()=>{btn.textContent='✓ Message Sent!';btn.style.background='#4ade80';},1200);
+}
+
+// AI ASSISTANT
+function toggleAI(){document.getElementById('aiPanel').classList.toggle('open');}
+
+const PROFILE=`You are an AI assistant on Shashi Preetham Alukapally's job-search blog. Answer questions about him concisely and professionally. Keep responses under 90 words.
+
+Profile:
+- Name: Shashi Preetham Alukapally
+- Location: Denton, TX | Open to remote/hybrid
+- Current: Data Engineer III @ JPMorgan Chase, Plano TX (Apr 2024–Present)
+- Previous: Data Engineer @ Dell Technologies, Hyderabad (Oct 2021–Jul 2022); Junior Data Engineer @ Dell (Aug 2020–Oct 2021)
+- Education: M.S. Computer Science, University of Bridgeport (2022–2024); B.Tech EEE, Malla Reddy University (2017–2021)
+- Skills: Python, PySpark, SQL, Java, Apache Spark, Kafka, DBT, Airflow, Databricks, AWS (Glue/EMR/Athena/Lambda/S3/Redshift), Terraform, Docker, Kubernetes, Snowflake, PostgreSQL, Iceberg, Hudi, Delta Lake, Scikit-learn, Generative AI
+- JPMorgan: 40% dev time reduction, 60% faster Spark jobs, 99.5% reliability, 100+ DAGs, 35% fewer incidents, 70% less provisioning effort
+- Dell: 30% Spark perf improvement, 99% pipeline uptime, 2 ML models in production, 35% faster SQL, 25% fewer data issues, 20% cost reduction
+- Contact: shashipreethamaluka@gmail.com | +1 (475) 351-9711 | linkedin.com/in/spa2999 | github.com/ShashiAluka`;
+
+async function sendAI(){
+  const inp=document.getElementById('aiInp');
+  const msgs=document.getElementById('aiMsgs');
+  const txt=inp.value.trim();if(!txt)return;
+  const um=document.createElement('div');um.className='amsg user';um.textContent=txt;msgs.appendChild(um);
+  inp.value='';msgs.scrollTop=msgs.scrollHeight;
+  const ty=document.createElement('div');ty.className='amsg bot typing-dots';ty.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
+  try{
+    const r=await fetch('https://shashi-ai-proxy.shashipreethamaluka.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:txt})});
+    const d=await r.json();
+    const rep=d.reply||'Sorry, I could not get a response right now.';
+    ty.remove();const bm=document.createElement('div');bm.className='amsg bot';bm.textContent=rep;msgs.appendChild(bm);
+  }catch(e){ty.remove();const em=document.createElement('div');em.className='amsg bot';em.textContent='Something went wrong. Please try again!';msgs.appendChild(em);}
+  msgs.scrollTop=msgs.scrollHeight;
+}
+</script>
+</body>
+</html>
